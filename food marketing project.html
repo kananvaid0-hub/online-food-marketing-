@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Marketing Landing Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#fff;
+    color:#333;
+}
+
+header{
+    background:#ff5722;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.hero{
+    height:90vh;
+    background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content{
+    background:rgba(0,0,0,0.5);
+    padding:30px;
+    border-radius:10px;
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    margin-bottom:20px;
+}
+
+.btn{
+    background:#ff5722;
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+section{
+    padding:60px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:36px;
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.offer{
+    background:#fff3e0;
+    text-align:center;
+}
+
+.offer h2{
+    color:#ff5722;
+}
+
+.contact{
+    background:#222;
+    color:white;
+    text-align:center;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+@media(max-width:768px){
+    .hero h1{
+        font-size:34px;
+    }
+
+    nav{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FoodieHub</div>
+    <section style="padding:20px 8%; text-align:center;">
+    <input type="text" id="searchInput"
+           placeholder="Search food..."
+           style="padding:10px; width:300px; border-radius:5px; border:1px solid #ccc;"
+           onkeyup="searchFood()">
+</section>
+    <nav>
+        <a href="#menu">Menu</a>
+        <a href="#offers">Offers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Delicious Food Delivered Fast</h1>
+        <p>Fresh ingredients, amazing taste & exclusive offers.</p>
+        <button class="btn" onclick="orderNow()">Order Now</button>
+    </div>
+</section>
+
+<section id="menu">
+    <h2 class="section-title">Popular Dishes</h2>
+
+    <div class="menu-grid">
+
+        <div class="menu-grid">
+
+        <!-- Pizza -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" alt="Pizza">
+            <div class="card-content">
+                <h3>🍕 Pizza</h3>
+                <p>Cheese Pizza, Veg Pizza, Farmhouse Pizza</p>
+                <button class="btn" onclick="addToCart('Pizza')">
+    Add to Cart
+</button>
+            </div>
+        </div>
+
+        <!-- Burger -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349" alt="Burger">
+            <div class="card-content">
+                <h3>🍔 Burgers</h3>
+                <p>Chicken Burger, Beef Burger, Veg Burger</p>
+                <button class="btn" onclick="addToCart('Burger')">
+    Add to Cart
+</button>
+            </div>
+        </div>
+
+        <!-- Salad -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd" alt="Salad">
+            <div class="card-content">
+                <h3>🥗 Salads</h3>
+                <p>Greek Salad, Caesar Salad, Healthy Mix</p>
+                <button class="btn" onclick="addToCart('Salad')">
+    Add to Cart
+</button>
+            </div>
+        </div>
+
+        <!-- Pasta -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9" alt="Pasta">
+            <div class="card-content">
+                <h3>🍝 Pasta</h3>
+                <p>White Sauce, Red Sauce, Alfredo Pasta</p>
+                <button class="btn" onclick="addToCart('Pasta')">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Desserts -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb" alt="Dessert">
+            <div class="card-content">
+                <h3>🍰 Desserts</h3>
+                <p>Cakes, Brownies, Ice Creams</p>
+                <button class="btn" onclick="addToCart('Dessert')">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Drinks -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e" alt="Drinks">
+            <div class="card-content">
+                <h3>🥤 Drinks</h3>
+                <p>Cold Coffee, Mocktails, Fresh Juices</p>
+                <button class="btn" onclick="addToCart('Drinks')">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38">
+            <div class="card-content">
+                <h3>Cheese Pizza</h3>
+                <p>$12.99</p>
+                <button class="btn" onclick="addToCart('Cheese Pizza')">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+            <div class="card-content">
+                <h3>Beef Burger</h3>
+                <p>$9.99</p>
+                <button class="btn" onclick="addToCart('Beef Burger')">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd">
+            <div class="card-content">
+                <h3>Healthy Salad</h3>
+                <p>$7.99</p>
+                <button class="btn" onclick="addToCart('Healthy Salad')">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        <!-- Sandwich -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af" alt="Sandwich">
+    <div class="card-content">
+        <h3>🥪 Sandwiches</h3>
+        <p>Veg Sandwich, Grilled Sandwich, Club Sandwich</p>
+        <button class="btn" onclick="addToCart('Sandwich')">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- French Fries -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f" alt="French Fries">
+    <div class="card-content">
+        <h3>🍟 French Fries</h3>
+        <p>Classic Fries, Peri Peri Fries, Cheese Fries</p>
+        <button class="btn" onclick="addToCart('French Fries')">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- Noodles -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841" alt="Noodles">
+    <div class="card-content">
+        <h3>🍜 Noodles</h3>
+        <p>Hakka Noodles, Schezwan Noodles, Veg Noodles</p>
+        <button class="btn" onclick="addToCart('Noodles')">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- Momos -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1626200419199-391ae4be7a41" alt="Momos">
+    <div class="card-content">
+        <h3>🥟 Momos</h3>
+        <p>Steamed Momos, Fried Momos, Tandoori Momos</p>
+        <button class="btn" onclick="addToCart('Momos')">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- Biryani -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a" alt="Biryani">
+    <div class="card-content">
+        <h3>🍛 Biryani</h3>
+        <p>Chicken Biryani, Veg Biryani, Hyderabadi Biryani</p>
+        <button class="btn" onclick="addToCart('Biryani')">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- Ice Cream -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e" alt="Ice Cream">
+    <div class="card-content">
+        <h3>🍨 Ice Cream</h3>
+        <p>Vanilla, Chocolate, Strawberry</p>
+        <button class="btn" onclick="addToCart('Ice Cream')">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- Donuts -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307" alt="Donuts">
+    <div class="card-content">
+        <h3>🍩 Donuts</h3>
+        <p>Chocolate Donut, Glazed Donut, Strawberry Donut</p>
+        <button class="btn" onclick="addToCart('Donuts')">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- South Indian -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976" alt="Dosa">
+    <div class="card-content">
+        <h3>🥞 South Indian</h3>
+        <p>Masala Dosa, Idli, Uttapam</p>
+        <button class="btn" onclick="addToCart('South Indian')">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- Chinese -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246" alt="Chinese Food">
+    <div class="card-content">
+        <h3>🥡 Chinese Food</h3>
+        <p>Manchurian, Fried Rice, Spring Rolls</p>
+        <button class="btn" onclick="addToCart('Chinese Food')">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- Indian Thali -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d" alt="Indian Thali">
+    <div class="card-content">
+        <h3>🍽️ Indian Thali</h3>
+        <p>Punjabi Thali, Gujarati Thali, Rajma Chawal</p>
+        <button class="btn" onclick="addToCart('Indian Thali')">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+    </div>
+</section>
+
+<section class="offer" id="offers">
+    <h2>🔥 Special Offer</h2>
+    <p>Get 25% OFF on your first online order.</p>
+    <br>
+    <button class="btn" onclick="showOffer()">Claim Offer</button>
+</section>
+<section>
+    <h2 class="section-title">🛒 Cart</h2>
+
+    <ul id="cartList"></ul>
+
+    <br>
+
+    <button class="btn" onclick="checkout()">
+        Proceed to Payment
+    </button>
+</section>
+<section>
+    <h2 class="section-title">💳 Payment Options</h2>
+
+    <div style="text-align:center;">
+        <button class="btn">UPI</button>
+        <button class="btn">Credit Card</button>
+        <button class="btn">Debit Card</button>
+        <button class="btn">Cash on Delivery</button>
+    </div>
+</section>
+<section>
+    <h2 class="section-title">⭐ Customer Reviews</h2>
+
+    <div class="card">
+        <div class="card-content">
+            <h3>Rahul Sharma</h3>
+            <p>⭐⭐⭐⭐⭐ Amazing food and fast delivery.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-content">
+            <h3>Priya Gupta</h3>
+            <p>⭐⭐⭐⭐ Great taste and good packaging.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <br>
+    <p>📍 New Delhi, India</p>
+    <p>📞 +91 98765 43210</p>
+    <p>🕒 Open: 10 AM - 11 PM</p>
+</section>
+
+<footer>
+    © 2026 FoodieHub | All Rights Reserved
+</footer>
+
+<script>
+function orderNow(){
+    alert("Redirecting to Online Ordering...");
+}
+
+function showOffer(){
+    alert("Congratulations! You unlocked 25% OFF.");
+}
+</script>
+
+</body>
+</html>
